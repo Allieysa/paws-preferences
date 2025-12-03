@@ -1,0 +1,47 @@
+<div class="app-shell">
+  <header class="topbar">
+    <h1>Paws & Preferences</h1>
+    <p class="subtitle">Swipe right to like — left to dislike</p>
+  </header>
+
+  <main class="main">
+    <div class="stack-wrap" #cardStack>
+
+      <!-- Card stack -->
+      <div *ngFor="let card of cards; let i = index" class="card" [attr.data-index]="i" [ngStyle]="cardStyle(i)"
+        (pointerdown)="onPointerDown($event, i)" (pointermove)="onPointerMove($event, i)"
+        (pointerup)="onPointerUp($event, i)" role="img" aria-label="cat image">
+
+        <img [src]="card.url" alt="Cute cat" draggable="false" />
+
+        <!-- Vote badges -->
+        <div *ngIf="i === topIndex" class="vote-badge">
+          <span class="badge like" [class.visible]="currentX > 30">NICE!</span>
+          <span class="badge dislike" [class.visible]="currentX < -30">NOPE</span>
+        </div>
+      </div>
+
+      <!-- Summary -->
+      <div class="summary" *ngIf="topIndex >= cards.length">
+        <h2>All done!</h2>
+        <p>You liked <strong>{{ likedCards.length }}</strong> / {{ cards.length }}</p>
+
+        <div *ngIf="likedCards.length > 0" class="liked-grid">
+          <div class="liked-item" *ngFor="let c of likedCards">
+            <img [src]="c.url" alt="Liked cat" />
+          </div>
+        </div>
+
+        <div class="summary-actions">
+          <button class="btn" (click)="restart()">Try again</button>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Footer buttons -->
+  <footer class="controls" *ngIf="topIndex < cards.length">
+    <button class="btn dislike-btn" (click)="voteDislike()" title="Dislike">✖</button>
+    <button class="btn like-btn" (click)="voteLike()" title="Like">❤</button>
+  </footer>
+</div>
